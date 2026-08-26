@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rane Performer - Ultimate Pro Hardware DJ Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+    <!-- TOP HARDWARE HEADER -->
+    <header class="w-full rane-header px-4 py-2.5 flex items-center justify-between border-b border-white/10 z-30 shadow-2xl">
+        <div class="flex items-center space-x-3">
+            <div class="px-2.5 py-1 bg-white text-black font-orbitron font-black text-xs tracking-widest rounded shadow">
+                RANE
+            </div>
+            <h1 class="font-orbitron font-bold text-sm tracking-wider text-gray-200">
+                PERFORMER <span class="text-cyan-400">SERATO PRO (PRO HARDWARE SUITE)</span>
+            </h1>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button onclick="startTutorial()" id="btn-tutorial-trigger" class="px-3 py-1.5 rounded bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/50 text-purple-300 font-orbitron text-[11px] transition-all flex items-center space-x-2 shadow">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>HARDWARE TOUR</span>
+            </button>
+            <div class="font-orbitron text-[11px] text-cyan-400 bg-black/80 px-3 py-1 rounded border border-cyan-500/40">
+                BPM: <span id="bpm-display">128.0</span> | STATUS: <span class="text-emerald-400">ONLINE</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-2 flex flex-col justify-center items-center relative">
+
+        <!-- VIEW 1: LANDING & UPLOAD SCREEN -->
+        <section id="view-landing" class="w-full flex flex-col items-center justify-center py-12 text-center transition-all duration-500">
+            <div class="max-w-2xl rane-chassis p-8 md:p-12 rounded-3xl border border-cyan-500/30 relative overflow-hidden shadow-2xl">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+                <span class="px-4 py-1.5 rounded text-[10px] font-orbitron tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 inline-block mb-6">
+                    PROFESSIONAL DJ CONTROLLER EMULATION
+                </span>
+                <h2 class="font-orbitron text-3xl md:text-5xl font-black mb-4 leading-tight">
+                    RANE PERFORMER <br><span class="text-cyan-400">SILENT INSTANT CONSOLE</span>
+                </h2>
+                <p class="text-gray-400 mb-8 text-sm md:text-base font-orbitron">
+                    Equipped with motorized scratch wheels, audio scrubbing timelines, 4-channel EQs, master crossfader, multi-FX triggers, and seamless audio repetition with zero popup interruptions.
+                </p>
+
+                <!-- Upload Dropzone -->
+                <div id="dropzone" class="border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-6 mb-6 bg-black/50 transition-all cursor-pointer relative">
+                    <input type="file" id="audio-file-input" accept="audio/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl text-cyan-400 mb-2"></i>
+                    <p class="font-semibold text-gray-200 font-orbitron text-sm" id="file-name-label">Drag & Drop audio file here, or <span class="text-cyan-400 underline">browse computer</span></p>
+                    <p class="text-xs text-gray-500 mt-1 font-orbitron">Supports MP3, WAV, AAC, OGG</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="launchMixer()" id="btn-launch-board" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-orbitron font-black text-sm hover:opacity-95 transition-all shadow-lg flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>POWER ON CONSOLE</span>
+                    </button>
+                    <button onclick="loadDefaultTrack()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-semibold font-orbitron text-xs transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-bolt text-yellow-400"></i>
+                        <span>Load Default Synth Loop</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FULLY PACKED RANE PERFORMER LAYOUT -->
+        <section id="view-djboard" class="w-full hidden flex-col space-y-2">
+            
+            <!-- Top Hardware Toolbar -->
+            <div class="rane-chassis p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-3 border border-cyan-500/30">
+                <div class="flex items-center space-x-2">
+                    <button onclick="exitToLanding()" id="btn-exit-board" class="px-2.5 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/40 text-[11px] font-orbitron transition-all flex items-center space-x-1.5">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>OFF</span>
+                    </button>
+                    <div class="h-4 w-px bg-white/10"></div>
+                    <span class="text-[11px] font-orbitron text-gray-400">LOADED: <strong id="active-track-name" class="text-cyan-400">Demo_Synth_Loop.wav</strong></span>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleSync()" id="btn-sync" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-orbitron font-bold">SYNC</button>
+                    <button onclick="triggerDownloadRemix()" id="btn-download-remix" class="px-3 py-1 rounded bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-orbitron font-bold text-[10px] shadow">DOWNLOAD REMIX</button>
+                </div>
+            </div>
+
+            <!-- HARDWARE CONSOLE CHASSIS (DECK 1 | MIXER | DECK 2) -->
+            <div class="rane-chassis p-2.5 md:p-3 rounded-2xl border-2 border-cyan-500/40 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+
+                <!-- ==================== DECK 1 (LEFT) ==================== -->
+                <div id="deck-a-container" class="lg:col-span-4 bg-[#0a0b10] p-3 rounded-xl border border-white/10 flex flex-col justify-between space-y-2.5">
+                    
+                    <div class="grid grid-cols-5 gap-1">
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">SLIP</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">CENSOR</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">REV</button>
+                        <button class="py-1 rounded bg-cyan-500/20 text-cyan-300 text-[8px] font-orbitron border border-cyan-500/40">DECK 1</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">KEY</button>
+                    </div>
+
+                    <!-- Motorized Jog Wheel with Center Screen Display -->
+                    <div class="relative w-48 h-48 mx-auto flex items-center justify-center cursor-pointer" onclick="scratchAction('A')">
+                        <div id="vinyl-a" class="w-48 h-48 rounded-full bg-gradient-to-tr from-gray-950 via-gray-900 to-black border-4 border-cyan-500/60 shadow-2xl flex items-center justify-center turntable-spinning turntable-paused relative">
+                            <div class="absolute w-40 h-40 rounded-full border border-white/5"></div>
+                            <div class="absolute w-32 h-32 rounded-full border border-white/5"></div>
+                            <div class="w-24 h-24 rounded-full bg-black border border-cyan-500/50 flex flex-col items-center justify-center text-center p-1 z-10 shadow-inner">
+                                <span class="font-orbitron text-[8px] text-cyan-400 font-bold" id="deck-a-time-display">00:00</span>
+                                <div class="w-full h-5 flex items-end justify-center space-x-0.5 my-0.5">
+                                    <div class="w-0.5 h-4 bg-cyan-400"></div>
+                                    <div class="w-0.5 h-3 bg-purple-400"></div>
+                                    <div class="w-0.5 h-5 bg-pink-400"></div>
+                                </div>
+                                <span class="font-orbitron text-[6px] text-gray-400">SCRUB WHEEL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AUDIO SCRUBBING SLIDER -->
+                    <div class="bg-black/60 p-2 rounded-lg border border-cyan-500/30">
+                        <div class="flex justify-between text-[8px] font-orbitron text-gray-400 mb-1">
+                            <span>REWIND</span>
+                            <span class="text-cyan-400 font-bold" id="scrub-label-a">TIMELINE SCRUB (0.0s)</span>
+                            <span>FORWARD</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="0" oninput="scrubAudio('A', this.value)" id="scrub-a" class="w-full accent-cyan-400">
+                    </div>
+
+                    <!-- Transport Buttons -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="cueDeck('A')" id="btn-cue-a" class="py-2 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-orbitron text-[10px] font-bold">CUE</button>
+                        <button onclick="playDeck('A')" id="btn-play-a" class="py-2 rounded bg-cyan-500 hover:bg-cyan-400 text-black font-orbitron text-[10px] font-black shadow flex items-center justify-center">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button onclick="stutterDeck('A')" class="py-2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-orbitron text-[9px]">STUTTER</button>
+                        <button onclick="toggleRepeat('A')" id="btn-repeat-a" class="py-2 rounded bg-cyan-600/20 text-cyan-300 border border-cyan-500/40 font-orbitron text-[9px]">REPEAT</button>
+                    </div>
+
+                    <!-- Performance Pads -->
+                    <div id="deck-a-pads" class="grid grid-cols-4 gap-1">
+                        <button onclick="triggerPad('A', 1)" id="btn-pad-a-1" class="h-7 rounded bg-cyan-500/20 text-[9px] text-cyan-300 font-orbitron font-bold">1</button>
+                        <button onclick="triggerPad('A', 2)" id="btn-pad-a-2" class="h-7 rounded bg-cyan-500/20 text-[9px] text-cyan-300 font-bold">2</button>
+                        <button onclick="triggerPad('A', 3)" id="btn-pad-a-3" class="h-7 rounded bg-cyan-500/20 text-[9px] text-cyan-300 font-bold">3</button>
+                        <button onclick="triggerPad('A', 4)" id="btn-pad-a-4" class="h-7 rounded bg-cyan-500/20 text-[9px] text-cyan-300 font-bold">4</button>
+                        <button onclick="triggerPad('A', 5)" id="btn-pad-a-5" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">5</button>
+                        <button onclick="triggerPad('A', 6)" id="btn-pad-a-6" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">6</button>
+                        <button onclick="triggerPad('A', 7)" id="btn-pad-a-7" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">7</button>
+                        <button onclick="triggerPad('A', 8)" id="btn-pad-a-8" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">8</button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 bg-black/50 p-2 rounded-lg border border-white/5 text-[9px]">
+                        <div>
+                            <label class="block font-orbitron text-gray-400">PITCH</label>
+                            <input type="range" min="0.5" max="1.5" step="0.01" value="1" oninput="setPitch('A', this.value)" id="slider-pitch-a" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block font-orbitron text-gray-400">GAIN</label>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setGain('A', this.value)" id="slider-gain-a" class="w-full">
+                        </div>
+                        <div class="flex flex-col justify-end">
+                            <button onclick="setLoop('A', 4)" class="py-1 rounded bg-white/5 text-[8px] font-orbitron text-gray-300">LOOP 4</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== CENTRAL MIXER CONSOLE ==================== -->
+                <div id="mixer-center-console" class="lg:col-span-4 bg-[#07080c] p-3 rounded-xl border border-purple-500/30 flex flex-col justify-between space-y-2.5 shadow-2xl">
+                    <div class="text-center border-b border-white/10 pb-1">
+                        <span class="font-orbitron font-black text-purple-400 tracking-widest text-[11px]">4-CHANNEL PRO MIXER</span>
+                    </div>
+
+                    <div id="eq-console-section" class="grid grid-cols-4 gap-1 bg-black/80 p-2 rounded-xl border border-white/5 text-center">
+                        <div>
+                            <span class="block text-[7px] font-orbitron text-gray-400 mb-0.5">CH 1 HIGH</span>
+                            <input type="range" min="-40" max="10" step="1" value="0" oninput="setEQ('high', this.value)" id="slider-eq-high" class="w-full">
+                        </div>
+                        <div>
+                            <span class="block text-[7px] font-orbitron text-gray-400 mb-0.5">CH 2 MID</span>
+                            <input type="range" min="-40" max="10" step="1" value="0" oninput="setEQ('mid', this.value)" id="slider-eq-mid" class="w-full">
+                        </div>
+                        <div>
+                            <span class="block text-[7px] font-orbitron text-gray-400 mb-0.5">CH 3 LOW</span>
+                            <input type="range" min="-40" max="10" step="1" value="0" oninput="setEQ('low', this.value)" id="slider-eq-low" class="w-full">
+                        </div>
+                        <div>
+                            <span class="block text-[7px] font-orbitron text-gray-400 mb-0.5">CH 4 FILTER</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.5" class="w-full">
+                        </div>
+                    </div>
+
+                    <div id="fx-matrix-section" class="grid grid-cols-4 gap-1">
+                        <button onclick="toggleFX('reverb')" id="fx-reverb" class="py-1.5 rounded bg-purple-600/20 text-[8px] text-purple-300 font-orbitron font-semibold border border-purple-500/30">REVERB</button>
+                        <button onclick="toggleFX('repeat')" id="fx-repeat" class="py-1.5 rounded bg-cyan-600/20 text-[8px] text-cyan-300 font-orbitron font-semibold border border-cyan-500/30">REPEAT</button>
+                        <button onclick="toggleFX('echo')" id="fx-echo" class="py-1.5 rounded bg-blue-600/20 text-[8px] text-blue-300 font-orbitron font-semibold border border-blue-500/30">ECHO</button>
+                        <button onclick="toggleFX('flanger')" id="fx-flanger" class="py-1.5 rounded bg-pink-600/20 text-[8px] text-pink-300 font-orbitron font-semibold border border-pink-500/30">FLANGER</button>
+                        <button onclick="toggleFX('bitcrush')" id="fx-bitcrush" class="py-1.5 rounded bg-amber-600/20 text-[8px] text-amber-300 font-orbitron font-semibold border border-amber-500/30">CRUSH</button>
+                        <button onclick="toggleFX('gate')" id="fx-gate" class="py-1.5 rounded bg-emerald-600/20 text-[8px] text-emerald-300 font-orbitron font-semibold border border-emerald-500/30">GATE</button>
+                        <button onclick="toggleFX('phaser')" id="fx-phaser" class="py-1.5 rounded bg-indigo-600/20 text-[8px] text-indigo-300 font-orbitron font-semibold border border-indigo-500/30">PHASER</button>
+                        <button onclick="toggleFX('transformer')" id="fx-transformer" class="py-1.5 rounded bg-rose-600/20 text-[8px] text-rose-300 font-orbitron font-semibold border border-rose-500/30">TRANS</button>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1 bg-black/50 p-2 rounded-xl border border-white/5 text-[8px]">
+                        <button onclick="triggerSoundFX('bum')" class="py-1.5 rounded bg-cyan-500/10 text-cyan-400 font-orbitron font-bold">BUM</button>
+                        <button onclick="triggerSoundFX('airhorn')" class="py-1.5 rounded bg-amber-500/10 text-amber-400 font-orbitron font-bold">HORN</button>
+                        <button onclick="triggerSoundFX('laser')" class="py-1.5 rounded bg-pink-500/10 text-pink-400 font-orbitron font-bold">LASER</button>
+                        <button onclick="triggerSoundFX('drop')" class="py-1.5 rounded bg-purple-500/10 text-purple-400 font-orbitron font-bold">DROP</button>
+                        <button onclick="triggerSoundFX('siren')" class="py-1.5 rounded bg-red-500/10 text-red-400 font-orbitron font-bold">SIREN</button>
+                        <button onclick="triggerSoundFX('boom')" class="py-1.5 rounded bg-yellow-500/10 text-yellow-400 font-orbitron font-bold">BOOM</button>
+                        <button onclick="triggerSoundFX('scratch')" class="py-1.5 rounded bg-blue-500/10 text-blue-400 font-orbitron font-bold">SCRATCH</button>
+                        <button onclick="triggerSoundFX('strobe')" class="py-1.5 rounded bg-green-500/10 text-green-400 font-orbitron font-bold">STROBE</button>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 bg-black/50 p-2 rounded-xl border border-white/5">
+                        <div class="flex flex-col items-center">
+                            <span class="text-[7px] font-orbitron text-gray-400 mb-1">CH 1</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setChannelVolume(1, this.value)" class="slider-vertical">
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[7px] font-orbitron text-gray-400 mb-1">CH 2</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setChannelVolume(2, this.value)" class="slider-vertical">
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[7px] font-orbitron text-gray-400 mb-1">CH 3</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setChannelVolume(3, this.value)" class="slider-vertical">
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[7px] font-orbitron text-gray-400 mb-1">CH 4</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setChannelVolume(4, this.value)" class="slider-vertical">
+                        </div>
+                    </div>
+
+                    <div id="crossfader-section" class="bg-black/80 p-2 rounded-xl border border-white/5">
+                        <div class="flex justify-between text-[8px] font-orbitron text-gray-400 mb-1">
+                            <span>DECK 1</span>
+                            <span class="text-cyan-400 font-bold">MAG FOUR CROSSFADER</span>
+                            <span>DECK 2</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" oninput="setCrossfader(this.value)" id="slider-crossfader" class="w-full accent-cyan-500">
+                    </div>
+                </div>
+
+                <!-- ==================== DECK 2 (RIGHT) ==================== -->
+                <div id="deck-b-container" class="lg:col-span-4 bg-[#0a0b10] p-3 rounded-xl border border-white/10 flex flex-col justify-between space-y-2.5">
+                    
+                    <div class="grid grid-cols-5 gap-1">
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">SLIP</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">CENSOR</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">REV</button>
+                        <button class="py-1 rounded bg-pink-500/20 text-pink-300 text-[8px] font-orbitron border border-pink-500/40">DECK 2</button>
+                        <button class="py-1 rounded bg-white/5 hover:bg-white/10 text-[8px] font-orbitron text-gray-300 border border-white/10">KEY</button>
+                    </div>
+
+                    <!-- Motorized Jog Wheel with Center Screen Display -->
+                    <div class="relative w-48 h-48 mx-auto flex items-center justify-center cursor-pointer" onclick="scratchAction('B')">
+                        <div id="vinyl-b" class="w-48 h-48 rounded-full bg-gradient-to-tr from-gray-950 via-gray-900 to-black border-4 border-pink-500/60 shadow-2xl flex items-center justify-center turntable-spinning turntable-paused relative">
+                            <div class="absolute w-40 h-40 rounded-full border border-white/5"></div>
+                            <div class="absolute w-32 h-32 rounded-full border border-white/5"></div>
+                            <div class="w-24 h-24 rounded-full bg-black border border-pink-500/50 flex flex-col items-center justify-center text-center p-1 z-10 shadow-inner">
+                                <span class="font-orbitron text-[8px] text-pink-400 font-bold" id="deck-b-time-display">00:00</span>
+                                <div class="w-full h-5 flex items-end justify-center space-x-0.5 my-0.5">
+                                    <div class="w-0.5 h-5 bg-pink-400"></div>
+                                    <div class="w-0.5 h-3 bg-cyan-400"></div>
+                                    <div class="w-0.5 h-4 bg-purple-400"></div>
+                                </div>
+                                <span class="font-orbitron text-[6px] text-gray-400">SCRUB WHEEL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AUDIO SCRUBBING SLIDER -->
+                    <div class="bg-black/60 p-2 rounded-lg border border-pink-500/30">
+                        <div class="flex justify-between text-[8px] font-orbitron text-gray-400 mb-1">
+                            <span>REWIND</span>
+                            <span class="text-pink-400 font-bold" id="scrub-label-b">TIMELINE SCRUB (0.0s)</span>
+                            <span>FORWARD</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="0" oninput="scrubAudio('B', this.value)" id="scrub-b" class="w-full accent-pink-400">
+                    </div>
+
+                    <!-- Transport Buttons -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="cueDeck('B')" id="btn-cue-b" class="py-2 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-orbitron text-[10px] font-bold">CUE</button>
+                        <button onclick="playDeck('B')" id="btn-play-b" class="py-2 rounded bg-pink-500 hover:bg-pink-400 text-black font-orbitron text-[10px] font-black shadow flex items-center justify-center">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button onclick="stutterDeck('B')" class="py-2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-orbitron text-[9px]">STUTTER</button>
+                        <button onclick="toggleRepeat('B')" id="btn-repeat-b" class="py-2 rounded bg-pink-600/20 text-pink-300 border border-pink-500/40 font-orbitron text-[9px]">REPEAT</button>
+                    </div>
+
+                    <!-- Performance Pads -->
+                    <div id="deck-b-pads" class="grid grid-cols-4 gap-1">
+                        <button onclick="triggerPad('B', 1)" id="btn-pad-b-1" class="h-7 rounded bg-pink-500/20 text-[9px] text-pink-300 font-orbitron font-bold">1</button>
+                        <button onclick="triggerPad('B', 2)" id="btn-pad-b-2" class="h-7 rounded bg-pink-500/20 text-[9px] text-pink-300 font-bold">2</button>
+                        <button onclick="triggerPad('B', 3)" id="btn-pad-b-3" class="h-7 rounded bg-pink-500/20 text-[9px] text-pink-300 font-bold">3</button>
+                        <button onclick="triggerPad('B', 4)" id="btn-pad-b-4" class="h-7 rounded bg-pink-500/20 text-[9px] text-pink-300 font-bold">4</button>
+                        <button onclick="triggerPad('B', 5)" id="btn-pad-b-5" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">5</button>
+                        <button onclick="triggerPad('B', 6)" id="btn-pad-b-6" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">6</button>
+                        <button onclick="triggerPad('B', 7)" id="btn-pad-b-7" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">7</button>
+                        <button onclick="triggerPad('B', 8)" id="btn-pad-b-8" class="h-7 rounded bg-purple-500/20 text-[9px] text-purple-300 font-bold">8</button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 bg-black/50 p-2 rounded-lg border border-white/5 text-[9px]">
+                        <div>
+                            <label class="block font-orbitron text-gray-400">PITCH</label>
+                            <input type="range" min="0.5" max="1.5" step="0.01" value="1" oninput="setPitch('B', this.value)" id="slider-pitch-b" class="w-full">
+                        </div>
+                        <div>
+                            <label class="block font-orbitron text-gray-400">GAIN</label>
+                            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setGain('B', this.value)" id="slider-gain-b" class="w-full">
+                        </div>
+                        <div class="flex flex-col justify-end">
+                            <button onclick="setLoop('B', 4)" class="py-1 rounded bg-white/5 text-[8px] font-orbitron text-gray-300">LOOP 4</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- INTERACTIVE HARDWARE TUTORIAL -->
+    <div id="tutorial-overlay"></div>
+    <div id="tutorial-banner" class="fixed bottom-0 inset-x-0 rane-chassis border-t-2 border-cyan-500/60 p-4 z-[10001] hidden flex-col md:flex-row items-center justify-between gap-3 shadow-2xl">
+        <div class="flex items-center space-x-3 max-w-3xl">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500 text-black font-orbitron font-black text-lg flex items-center justify-center shrink-0 shadow">
+                <i class="fa-solid fa-volume-high animate-bounce"></i>
+            </div>
+            <div>
+                <span class="text-[9px] font-orbitron text-cyan-400 tracking-widest uppercase">HARDWARE TOUR & NARRATION</span>
+                <p id="tutorial-text" class="text-xs md:text-sm font-semibold text-gray-100 mt-0.5">Welcome to your silent instant Rane console! Click Next to explore.</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 shrink-0">
+            <button onclick="skipTutorial()" class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-gray-300 font-orbitron text-[10px] border border-white/10">SKIP</button>
+            <button onclick="toggleTutorialPause()" id="btn-tutorial-pause" class="px-3 py-1.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-orbitron text-[10px] flex items-center space-x-1 shadow">
+                <i class="fa-solid fa-pause"></i>
+                <span>PAUSE</span>
+            </button>
+            <button onclick="nextTutorialStep()" class="px-5 py-1.5 rounded bg-cyan-500 hover:bg-cyan-400 text-black font-orbitron font-black text-[10px] shadow flex items-center space-x-1.5">
+                <span>NEXT</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full py-2 text-center text-[9px] text-gray-500 font-orbitron rane-header border-t border-white/5">
+        RANE PERFORMER EMULATION v7.1 &bull; 100+ BUTTONS & ZERO POPUP ALERTS
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #020205;
+    color: #f3f4f6;
+    overflow-x: hidden;
+}
+
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Realistic Brushed Metal Chassis */
+.rane-chassis {
+    background: linear-gradient(135deg, #0c0d12 0%, #151722 50%, #08090f 100%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rane-header {
+    background: #06070a;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+}
+
+/* Vinyl Spin Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.turntable-spinning {
+    animation: spin 1.8s linear infinite;
+}
+
+.turntable-paused {
+    animation-play-state: paused;
+}
+
+/* Custom Sliders */
+input[type=range] {
+    accent-color: #06b6d4;
+    cursor: pointer;
+}
+
+.slider-vertical {
+    writing-mode: bt-lr;
+    -webkit-appearance: slider-vertical;
+    width: 6px;
+    height: 75px;
+}
+
+/* Tutorial Overlay */
+#tutorial-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    display: none;
+    transition: all 0.4s ease;
+}
+
+.spotlight-active {
+    position: relative;
+    z-index: 10000 !important;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.9), 0 0 40px #06b6d4 !important;
+    border-color: #06b6d4 !important;
+    background-color: #0d111a !important;
+}
